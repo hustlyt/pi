@@ -1,0 +1,52 @@
+flowchart TB
+    Cwd[Working Directory]
+    AgentDir[Agent Directory]
+    Settings[SettingsManager]
+    Auth[AuthStorage]
+    Registry[ModelRegistry]
+    Loader[DefaultResourceLoader]
+    Services[AgentSessionServices]
+    Session[AgentSession]
+    Runtime[AgentSessionRuntime]
+
+    subgraph Resources[Discovered Resources]
+        Ext[Extensions]
+        Skills[Skills]
+        Prompts[Prompt Templates]
+        Themes[Themes]
+        AgentsFiles[AGENTS.md or CLAUDE.md]
+        SystemPrompt[System Prompt and Append Prompt]
+    end
+
+    subgraph Modes[Product Modes]
+        Interactive[Interactive Mode]
+        Print[Print or JSON Mode]
+        Rpc[RPC Mode]
+        SDKMode[SDK Consumers]
+    end
+
+    Cwd --> Settings
+    AgentDir --> Auth
+    Auth --> Registry
+    Cwd --> Loader
+    AgentDir --> Loader
+    Settings --> Loader
+    Loader --> Ext
+    Loader --> Skills
+    Loader --> Prompts
+    Loader --> Themes
+    Loader --> AgentsFiles
+    Loader --> SystemPrompt
+
+    Settings --> Services
+    Auth --> Services
+    Registry --> Services
+    Loader --> Services
+    Services --> Session
+    Services --> Runtime
+    Runtime --> Session
+
+    Interactive --> Runtime
+    Print --> Runtime
+    Rpc --> Runtime
+    SDKMode --> Session

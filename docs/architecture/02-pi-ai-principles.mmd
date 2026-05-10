@@ -1,0 +1,40 @@
+flowchart LR
+    App[Caller App or Runtime]
+    ModelRegistry[Model Selection and Registry]
+    SessionResources[Session Resources and Settings]
+
+    subgraph PiAI[pi-ai]
+        Normalize[Provider Normalization]
+        Messages[Message and Content Types]
+        Stream[Streaming and Event Parsing]
+        ToolCalling[Tool Call Compatibility Layer]
+        Auth[OAuth and API Key Helpers]
+    end
+
+    subgraph Providers[Built-in and Custom Providers]
+        Anthropic[Anthropic]
+        OpenAI[OpenAI Compatible APIs]
+        Google[Google and Vertex]
+        Bedrock[Amazon Bedrock]
+        Others[Other Providers]
+    end
+
+    App --> ModelRegistry
+    App --> SessionResources
+    ModelRegistry --> Normalize
+    SessionResources --> Auth
+
+    Normalize --> Messages
+    Messages --> Stream
+    Stream --> ToolCalling
+    ToolCalling --> Anthropic
+    ToolCalling --> OpenAI
+    ToolCalling --> Google
+    ToolCalling --> Bedrock
+    ToolCalling --> Others
+
+    Anthropic --> Response[Unified Model Response Stream]
+    OpenAI --> Response
+    Google --> Response
+    Bedrock --> Response
+    Others --> Response

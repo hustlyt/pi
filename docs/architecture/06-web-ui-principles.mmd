@@ -1,0 +1,41 @@
+flowchart TB
+    Browser[Browser User]
+
+    subgraph UI[pi-web-ui]
+        ChatPanel[ChatPanel]
+        AgentInterface[AgentInterface]
+        ArtifactsPanel[ArtifactsPanel]
+        ApiKeyPrompt[API Key Prompt Dialog]
+    end
+
+    subgraph Runtime[Runtime]
+        Agent[pi-agent-core Agent]
+        Convert[defaultConvertToLlm]
+        Tools[Web Tools and Attachments]
+    end
+
+    subgraph Storage[Browser Storage]
+        AppStorage[AppStorage]
+        SettingsStore[SettingsStore]
+        ProviderKeys[ProviderKeysStore]
+        SessionsStore[SessionsStore]
+        IndexedDB[IndexedDBStorageBackend]
+    end
+
+    Browser --> ChatPanel
+    ChatPanel --> AgentInterface
+    ChatPanel --> ArtifactsPanel
+    ChatPanel --> Agent
+    ChatPanel --> ApiKeyPrompt
+
+    AgentInterface --> Agent
+    Agent --> Convert
+    Agent --> Tools
+    Agent --> AppStorage
+
+    AppStorage --> SettingsStore
+    AppStorage --> ProviderKeys
+    AppStorage --> SessionsStore
+    SettingsStore --> IndexedDB
+    ProviderKeys --> IndexedDB
+    SessionsStore --> IndexedDB

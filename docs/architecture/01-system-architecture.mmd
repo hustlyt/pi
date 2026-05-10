@@ -1,0 +1,52 @@
+flowchart TB
+    User[User or Host App]
+
+    subgraph Product[Pi Product Surfaces]
+        CLI[pi-coding-agent CLI]
+        TUI[Interactive TUI]
+        PrintMode[Print or JSON Mode]
+        RPC[RPC Mode]
+        SDK[SDK Embedding]
+        WebUI[pi-web-ui Components]
+    end
+
+    subgraph Runtime[Core Runtime]
+        Session[AgentSession or AgentSessionRuntime]
+        Agent[pi-agent-core Agent]
+        Tools[Built-in Tools and Extension Tools]
+        Resources[Extensions Skills Prompts Themes Context Files]
+        Sessions[SessionManager JSONL Tree]
+        Compaction[Compaction and Branch Summary]
+    end
+
+    subgraph Foundation[Foundation Packages]
+        AI[pi-ai]
+        Providers[Providers Models OAuth API Keys Streams]
+    end
+
+    User --> CLI
+    User --> WebUI
+    User --> SDK
+
+    CLI --> TUI
+    CLI --> PrintMode
+    CLI --> RPC
+    CLI --> SDK
+
+    TUI --> Session
+    PrintMode --> Session
+    RPC --> Session
+    SDK --> Session
+    WebUI --> Agent
+
+    Session --> Agent
+    Session --> Resources
+    Session --> Sessions
+    Session --> Compaction
+    Agent --> Tools
+    Agent --> AI
+    AI --> Providers
+
+    Resources -. injects .-> Session
+    Sessions -. restores state .-> Session
+    Compaction -. summarizes context .-> Session

@@ -1,0 +1,30 @@
+flowchart TB
+    Prompt[User Prompt]
+    State[AgentState]
+    Transform[transformContext]
+    Convert[convertToLlm]
+    LLM[LLM Stream]
+    Assistant[Assistant Message]
+    ToolCalls[Tool Calls]
+    ToolExec[Tool Execution]
+    ToolResults[Tool Result Messages]
+    Events[Agent Events]
+    End[agent_end]
+
+    Prompt --> State
+    State --> Transform
+    Transform --> Convert
+    Convert --> LLM
+    LLM --> Assistant
+    Assistant --> Events
+    Assistant --> ToolCalls
+    ToolCalls --> ToolExec
+    ToolExec --> ToolResults
+    ToolResults --> State
+    ToolResults --> Events
+    State --> LLM
+    Events --> End
+
+    Steering[Steering Queue] -. next turn .-> State
+    FollowUp[Follow-up Queue] -. when idle .-> State
+    Hooks[beforeToolCall and afterToolCall] -. intercepts .-> ToolExec

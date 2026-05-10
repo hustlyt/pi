@@ -1,0 +1,38 @@
+flowchart TB
+    subgraph SessionFile[Session JSONL File]
+        Header[Session Header]
+        Entries[Message Entries with id and parentId]
+        ModelChange[Model Change Entries]
+        ThinkingChange[Thinking Level Entries]
+        CompactionEntry[Compaction Entry]
+        BranchEntry[Branch Summary Entry]
+    end
+
+    subgraph ActivePath[Active Session Path]
+        Context[Rebuilt Context]
+        Recent[Recent Kept Messages]
+        Summary[Compaction Summary]
+        BranchSummary[Branch Summary]
+    end
+
+    subgraph Triggers[Triggers]
+        TreeNav[Tree Navigation]
+        TokenLimit[Context Near Token Limit]
+        CompactCmd[/compact Command]
+    end
+
+    Header --> Entries
+    Entries --> Context
+    ModelChange --> Context
+    ThinkingChange --> Context
+    CompactionEntry --> Summary
+    BranchEntry --> BranchSummary
+    Summary --> Context
+    BranchSummary --> Context
+    Recent --> Context
+
+    TokenLimit --> CompactionEntry
+    CompactCmd --> CompactionEntry
+    TreeNav --> BranchEntry
+
+    Entries -. active branch .-> Recent
